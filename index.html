@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Portfolio of Suzana Younas: research, software projects and credentials.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Suzana Younas</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: cream opening panel, portrait framed in gold with the hood's green and crimson, then full-width project studies.
+   Palette from the portraits: granite gold, blush dress, gown brown-black, hood crimson and green.
+   Single light theme by request, so every color is set explicitly. */
+:root{--bg:#fffaf0;--panel:#faf1de;--hero:#f9ebc8;--ink:#2a1f14;--soft:#65543f;--line:#e2d0a8;--gold:#d4a136;--gold-deep:#795407;--blush:#f1d8cb;--crimson:#931f38;--green:#23743a;--false:#d8c6a4;--white:#fffdf8;color-scheme:light;
+--display:"Bricolage Grotesque","Trebuchet MS",sans-serif;--body:"Instrument Sans","Segoe UI",system-ui,sans-serif;
+--gut:clamp(16px,4vw,56px);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:calc(4.5rem + env(safe-area-inset-top,0px));-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font:400 clamp(1rem,.95rem + .25vw,1.2rem)/1.6 var(--body);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--hero);z-index:10}
+.w{max-width:min(1120px,100%);margin-inline:auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);line-height:1.08;text-wrap:balance;margin:0;overflow-wrap:break-word}
+h2{font-size:clamp(1.8rem,1.3rem + 2.4vw,3.2rem);font-weight:800;letter-spacing:-.02em}
+h3{font-size:1.2em;font-weight:700}
+p{margin:0;max-width:65ch}
+a{color:var(--gold-deep);text-underline-offset:.2em;text-decoration-thickness:2px}
+a:hover{color:var(--crimson)}
+button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--crimson);outline-offset:3px}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--hero);border-bottom:1px solid var(--line)}
+nav .w{display:flex;gap:.2rem 1.5rem;align-items:center;justify-content:space-between;min-height:3.6rem}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+nav .name{font-family:var(--display);font-weight:700;font-size:1.05rem}
+#menu{display:flex;gap:1.4rem}
+#menu a{padding-block:.6rem;background:linear-gradient(var(--crimson),var(--crimson)) 0 85%/0 2px no-repeat;transition:background-size .3s var(--ease)}
+#menu a:hover,#menu a[aria-current="true"]{background-size:100% 2px}
+#burger{display:none;border:2px solid var(--ink);background:transparent;border-radius:3px;font-weight:600;padding:.45rem .9rem;min-height:44px;cursor:pointer}
+#prog{position:absolute;left:0;bottom:-3px;height:3px;width:100%;background:var(--crimson);transform:scaleX(0);transform-origin:0 0}
+.hero{background:var(--hero);overflow:hidden}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(1.5rem,5vw,4rem);align-items:end;padding-top:clamp(1.5rem,4vw,3rem)}
+.hero-text{padding-bottom:clamp(2rem,6vw,4.5rem);display:grid;gap:clamp(1rem,2.5vw,1.6rem)}
+h1{font-size:clamp(3.2rem,1.2rem + 8.2vw,8rem);font-weight:800;letter-spacing:-.045em;line-height:.88}
+h1 span{display:block}
+.hero p{font-size:1.15em;color:var(--soft);max-width:46ch}
+.role{font:700 clamp(1.2rem,1rem + 1vw,1.7rem)/1.2 var(--display);color:var(--crimson);min-height:1.2em}
+.btns{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-flex;align-items:center;min-height:46px;font:600 1rem var(--body);padding:.6rem 1.2rem;border:2px solid var(--ink);color:var(--ink);background:transparent;text-decoration:none;cursor:pointer;border-radius:3px;transition:transform .2s var(--ease),background-color .2s,color .2s}
+.btn:hover{background:var(--ink);color:var(--white);transform:translateY(-2px)}
+.btn.main{background:var(--ink);color:var(--white)}
+.btn.main:hover{background:var(--crimson);border-color:var(--crimson)}
+.photo{border-top:12px solid var(--green);background:var(--crimson);padding-top:8px;position:relative}
+.photo::before{content:"";position:absolute;inset:clamp(1rem,3vw,2.2rem) calc(-1*clamp(1rem,3vw,2.2rem)) 0 clamp(1rem,3vw,2.2rem);background:var(--gold);z-index:0}
+.photo img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 15%}
+section{padding-block:clamp(3rem,8vw,6.5rem)}
+section>.w{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.6rem,3vw,2.4rem)}
+.tint{background:var(--panel)}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:2.2rem clamp(1.5rem,4vw,3.5rem)}
+.stack{display:grid;gap:1rem;align-content:start;min-width:0}
+.meta{color:var(--soft);font-size:.92em}
+.lead{font-size:1.15em;line-height:1.5}
+.links{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;font-weight:600}.links a{padding-block:.3rem}
+section>.w.about{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(1.6rem,4vw,3.5rem);align-items:center}
+.about img{width:100%;max-width:380px;display:block;border-bottom:12px solid var(--gold)}
+figure{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;min-width:0;align-content:start}
+figcaption{color:var(--soft);font-size:.9em;max-width:65ch}
+.row{display:grid;grid-template-columns:minmax(9rem,12rem) minmax(0,1fr) 3.6rem;gap:1rem;align-items:center;padding-block:.75rem;border-top:1px solid var(--line)}
+.row b{font-weight:600;line-height:1.25;display:block}.row small{color:var(--soft)}
+.trk{position:relative;height:1.8rem}
+.trk::before{content:"";position:absolute;left:16.67%;top:-.75rem;bottom:-.75rem;border-left:2px dashed var(--soft)}
+.trk i{position:absolute;top:50%;height:4px;margin-top:-2px;left:calc((var(--l) - .4)/.6*100%);width:calc((var(--h) - var(--l))/.6*100%);background:var(--c)}
+.trk u{position:absolute;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;left:calc((var(--v) - .4)/.6*100%);background:var(--c)}
+.num{font:700 1.15em var(--display);font-variant-numeric:tabular-nums;text-align:right}
+.ax{position:relative;height:1.4rem;font-size:.85rem;color:var(--soft);font-variant-numeric:tabular-nums}
+.ax span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.seg{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.seg button{font-weight:600;font-size:1rem;min-height:44px;padding:.4rem 1rem;border:2px solid var(--gold-deep);background:transparent;color:var(--gold-deep);cursor:pointer;border-radius:3px;transition:background-color .2s,color .2s}
+.seg button:hover{background:var(--blush)}
+.seg button[aria-pressed="true"]{background:var(--gold-deep);color:var(--white)}
+.bar{display:flex;height:2rem;gap:2px}.bar i{display:block;transition:width .6s var(--ease)}.bar .t{background:var(--green)}.bar .f{background:var(--false)}
+.scr{display:grid;gap:.4rem;padding-block:.7rem}
+.key{display:inline-block;width:.85em;height:.85em;margin-right:.35em;vertical-align:-.05em}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(.9rem,2vw,1.6rem)}
+.shot{padding:0;border:1px solid var(--line);background:#fff;cursor:zoom-in;display:block;overflow:hidden;width:100%}
+.shot img{width:100%;aspect-ratio:3/2;object-fit:contain;display:block;transition:transform .5s var(--ease)}
+.shot:hover img{transform:scale(1.04)}
+dialog{border:0;padding:0;background:transparent;width:min(94vw,1300px);max-width:none;max-height:94dvh;color:#fffdf8}
+dialog::backdrop{background:rgba(42,31,20,.9)}
+dialog img{display:block;margin:auto;max-width:100%;max-height:76dvh;background:#fff}
+dialog .bar2{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:space-between;align-items:center;padding-block:.9rem}
+dialog button{min-height:44px;padding:.4rem 1rem;border:2px solid #fffdf8;background:transparent;color:#fffdf8;font-weight:600;border-radius:3px;cursor:pointer}
+dialog button:hover{background:#fffdf8;color:#2a1f14}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding-block:.7rem;border-top:1px solid var(--line)}
+.entry{display:grid;grid-template-columns:minmax(10rem,15rem) minmax(0,1fr);gap:.4rem 2rem;padding-block:1.4rem;border-top:1px solid var(--line);transition:background-color .25s}
+.entry:hover{background:var(--blush)}
+.entry .when{color:var(--crimson);font-weight:600}
+.cols{columns:2 12rem;column-gap:2rem;padding:0;margin:0;list-style:none}.cols li{break-inside:avoid;padding-block:.35rem}
+footer{background:var(--hero);padding-block:clamp(3rem,7vw,5rem) calc(clamp(3rem,7vw,5rem) + env(safe-area-inset-bottom,0px));border-top:12px solid var(--green);box-shadow:inset 0 8px var(--crimson)}
+footer .w{display:grid;gap:1.4rem}
+.mail{font:700 clamp(1.1rem,4vw,2.2rem) var(--display);overflow-wrap:anywhere;user-select:all}
+@media(min-width:1500px){.w{max-width:1320px}}
+@media(min-width:2200px){.w{max-width:1640px}body{font-size:1.4rem}}
+@media(max-width:860px){
+#burger{display:block}
+#menu{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--hero);border-bottom:1px solid var(--line);max-height:calc(100dvh - 4rem);overflow:auto;padding:.4rem max(var(--gut),env(safe-area-inset-right,0px)) 1rem max(var(--gut),env(safe-area-inset-left,0px))}
+#menu.open{display:flex}
+#menu a{padding-block:.75rem;font-size:1.1rem;border-top:1px solid var(--line)}
+.shots{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:.6rem}
+.shots figure{flex:0 0 min(82%,24rem);scroll-snap-align:start}
+}
+@media(max-width:640px){
+.hero .w,section>.w.about{grid-template-columns:minmax(0,1fr)}
+.hero-text{padding-bottom:.5rem}
+.photo{margin-right:clamp(1rem,3vw,2.2rem)}
+.entry{grid-template-columns:minmax(0,1fr)}
+.row{grid-template-columns:minmax(0,1fr) 3.6rem}.row>div:first-child{grid-column:1/-1}
+}
+@media(max-height:480px) and (orientation:landscape){nav{position:static}html{scroll-padding-top:1rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.cv{display:grid;gap:1.4rem;justify-items:start}
+.field{display:grid;gap:.4rem;width:min(100%,22rem)}
+.field input{font:inherit;color:var(--ink);background:var(--white);border:2px solid var(--line);border-radius:3px;min-height:46px;padding:.4rem .8rem;width:100%}
+.btn[disabled]{opacity:.55;cursor:progress}
+</style>
+</head>
+<body>
+<nav aria-label="Main"><div class="w"><a class="name" href="#top">Suzana Younas</a><button id="burger" type="button" aria-expanded="false" aria-controls="menu">Menu</button><div id="menu"><a href="#research">Research</a><a href="#soleglance">SoleGlance</a><a href="#work">Coursework</a><a href="#credentials">Credentials</a><a href="#cv">CV</a><a href="#contact">Contact</a></div></div><div id="prog"></div></nav>
+<header class="hero" id="top"><div class="w">
+<div class="hero-text"><h1><span>Suzana</span> <span>Younas</span></h1><div class="role" id="role">Software engineer</div><p>MSc computing graduate working across machine learning, system design and user experience.</p>
+<div class="btns"><a class="btn main" href="#research">See the research</a><a class="btn" href="https://uk.linkedin.com/in/suzanayounas05">LinkedIn</a><a class="btn" href="https://github.com/suzanayounas">GitHub</a></div></div>
+<div class="photo"><img src="images/graduation.jpg" alt="Suzana Younas smiling in graduation cap, gown and hood, holding a degree folder"></div>
+</div></header>
+<main>
+<section><div class="w about"><img src="images/portrait.jpg" alt="Portrait of Suzana Younas">
+<div class="stack"><h2>Technology with people in view</h2><p class="lead">Suzana trained as a software engineer at Riphah International University in Islamabad, then completed an MSc in Computer Science &amp; Technology with Business Development at Ulster University, Birmingham.</p><p>The main projects here share one thread: what people say and do online, and how carefully software should interpret it. SoleGlance put sentiment analysis inside a social platform. The MSc work, now a preprint, asks whether such signals can be trusted for public mental health.</p><p>Her background spans ERP requirements and database work at Pak Mission Society, freelance user experience design, and hands-on care work, which she continues today. She is based in Birmingham and open to collaboration on technology-driven business solutions.</p></div></div></section>
+
+<section class="tint" id="research"><div class="w">
+<div class="stack"><p class="meta">MSc project · medRxiv preprint, 11 October 2026 · Not yet peer reviewed</p><h2>Can social media reveal distress? It depends on how you test.</h2>
+<p class="lead"><em>Digital wellbeing in the social media era: dual pathway analysis of emotional and behavioural distress indicators and public health utility</em></p><p>Suzana Younas and Tertsegha Joseph Anande, Department of Computing, Ulster University</p>
+<div class="links"><a href="https://www.medrxiv.org/content/10.64898/2026.10.09.26365101v1">Read the preprint</a><a href="https://github.com/Tertsegha1/digital-wellbeing-distress-signals">Analysis code</a><a href="https://github.com/suzanayounas/Mental-Health-Vs-Social-Media">Original project code</a></div></div>
+<div class="two"><div class="stack"><h3>The question</h3><p>Are the language of tweets and everyday digital habits useful signals of population mental health? The study examines 20,000 tweets from 72 users and two synthetic datasets of 100,000 and 30,000 records.</p></div>
+<div class="stack"><h3>The answer</h3><p>The language model looked strong until it met people it had never seen. The two synthetic datasets gave opposite results. The paper calls for validation across individuals, on real linked data, at realistic prevalence.</p></div></div>
+<figure><h3>How well each model separates the groups</h3>
+<div role="img" aria-label="AUC with 95 percent confidence intervals. Language, tweet-level split 0.835. Language, unseen users 0.595. Digital Habits 0.926. Social Media vs Productivity 0.506. Chance is 0.5.">
+<div class="row"><div><b>Language</b><small>Random tweets held out</small></div><div class="trk" style="--v:.835;--l:.822;--h:.848;--c:var(--gold-deep)"><i></i><u></u></div><div class="num">0.835</div></div>
+<div class="row"><div><b>Language</b><small>Whole users held out</small></div><div class="trk" style="--v:.595;--l:.505;--h:.686;--c:var(--crimson)"><i></i><u></u></div><div class="num">0.595</div></div>
+<div class="row"><div><b>Digital Habits</b><small>Synthetic, random forest</small></div><div class="trk" style="--v:.926;--l:.923;--h:.93;--c:var(--gold-deep)"><i></i><u></u></div><div class="num">0.926</div></div>
+<div class="row"><div><b>Social Media vs Productivity</b><small>Synthetic, random forest</small></div><div class="trk" style="--v:.506;--l:.49;--h:.521;--c:var(--crimson)"><i></i><u></u></div><div class="num">0.506</div></div>
+<div class="row" style="padding-block:.2rem"><div></div><div class="ax"><span style="left:16.67%">0.5 chance</span><span style="left:66.67%">0.8</span><span style="left:100%">1.0</span></div><div></div></div></div>
+<figcaption>AUC with 95% confidence intervals. The axis starts at 0.4.</figcaption></figure>
+<figure><h3>What screening 1,000 people would look like</h3>
+<div class="seg" id="prev" role="group" aria-label="Share of people truly affected"><span>If this share is truly affected:</span><button id="p5" data-p="5" aria-pressed="false">5%</button><button id="p10" data-p="10" aria-pressed="true">10%</button><button id="p20" data-p="20" aria-pressed="false">20%</button><button id="p30" data-p="30" aria-pressed="false">30%</button></div>
+<div id="screen" aria-live="polite">
+<div class="scr"><span><b>Language, unseen users</b>: 68 correct, 516 false alarms</span><div class="bar"><i class="t" style="width:9.71%"></i><i class="f" style="width:73.71%"></i></div></div>
+<div class="scr"><span><b>Digital Habits</b>: 89 correct, 204 false alarms</span><div class="bar"><i class="t" style="width:12.71%"></i><i class="f" style="width:29.14%"></i></div></div>
+<div class="scr"><span><b>Social Media vs Productivity</b>: 50 correct, 442 false alarms</span><div class="bar"><i class="t" style="width:7.14%"></i><i class="f" style="width:63.14%"></i></div></div></div>
+<figcaption><span class="key" style="background:var(--green)"></span>Correctly flagged &nbsp; <span class="key" style="background:var(--false)"></span>False alarm. Projected from the study's model results; Digital Habits and Social Media vs Productivity are synthetic.</figcaption></figure>
+<div class="stack"><h3>Contribution</h3><p>Suzana conceived and first developed the dual-pathway analysis of emotional and behavioural indicators. Co-author Tertsegha Joseph Anande contributed the user-grouped validation, statistical extensions and reproducible figure pipeline used in the manuscript.</p></div>
+</div></section>
+
+<section id="soleglance"><div class="w">
+<div class="stack"><p class="meta">BSc final-year project, July 2022 – June 2023 · Riphah International University · With Bisma Raza, supervised by Ms. Alia Fatima</p><h2>SoleGlance</h2><p class="lead">A social network and a news dashboard in one web platform. Members post, chat and make friends, follow trending topics, and see how the public feels about them.</p></div>
+<div class="seg" id="ver" role="group" aria-label="SoleGlance version"><button id="v1b" data-v="v1" aria-pressed="true">Original, 2022–23</button><button id="v2b" data-v="v2" aria-pressed="false">Rebuild, 2026</button></div>
+<div class="stack ver" id="v1" style="gap:2.2rem"><div class="shots"><figure><button class="shot" type="button" aria-label="Enlarge screenshot"><img src="images/soleglance-sentiment.jpg" alt="Original SoleGlance sentiment score charts"></button><figcaption>Sentiment scores for a searched hashtag</figcaption></figure><figure><button class="shot" type="button" aria-label="Enlarge screenshot"><img src="images/soleglance-chat.jpg" alt="Original SoleGlance chat screen"></button><figcaption>One-to-one chat</figcaption></figure><figure><button class="shot" type="button" aria-label="Enlarge screenshot"><img src="images/soleglance-login.jpg" alt="Original SoleGlance sign-in screen"></button><figcaption>Sign-in</figcaption></figure></div>
+<div class="two"><div class="stack"><h3>The original platform</h3><ul class="list"><li>Profiles, friends, posts, reactions and notifications</li><li>Chat between members</li><li>Trending-topic dashboards and downloadable reports in the specification</li><li>Sentiment analysis of tweets by hashtag</li></ul></div>
+<div class="stack"><h3>Suzana's part</h3><ul class="list"><li>Responsible for prototyping, the architecture diagram, the work breakdown structure and the responsibility matrix</li><li>Shared requirements, the software specification, use cases and implementation</li></ul><p><b>Built with</b> PHP (Laravel), Python, TextBlob, JavaScript, Bootstrap and MySQL</p><div class="links"><a href="https://github.com/suzanayounas/soleglance">Original code</a></div></div></div>
+</div>
+<div class="stack ver" id="v2" style="gap:2.2rem" hidden><div class="stack"><h3>2026: the idea grows up</h3><p>SoleGlance has since been rebuilt as open-source software for communities in Pakistan and Nigeria. Version 2 reads sentiment in English, Urdu, Roman Urdu, and Nigerian Pidgin, and looks for early public-health signals in public content. The rebuild was engineered with Tertsegha Anande; Suzana is first-listed author of the release.</p><div class="links"><a href="https://github.com/Tertsegha1/soleglance-automated">Version 2 code</a></div></div>
+<div class="shots"><figure><button class="shot" type="button" aria-label="Enlarge screenshot"><img src="images/v2-trending.jpg" alt="SoleGlance version 2 trending topics"></button><figcaption>Version 2: trending topics</figcaption></figure><figure><button class="shot" type="button" aria-label="Enlarge screenshot"><img src="images/v2-sentiment.jpg" alt="SoleGlance version 2 analysing a Roman Urdu sentence"></button><figcaption>Version 2: sentiment in Roman Urdu</figcaption></figure><figure><button class="shot" type="button" aria-label="Enlarge screenshot"><img src="images/v2-health.jpg" alt="SoleGlance version 2 health signals"></button><figcaption>Version 2: health signals. Demo data throughout.</figcaption></figure></div>
+</div>
+</div></section>
+
+<section class="tint" id="work"><div class="w"><h2>MSc coursework</h2>
+<div><div class="entry"><div class="when">Machine learning</div><div class="stack"><h3>Ads viewability prediction</h3><p>Compared Naive Bayes, LVQ, SVM and a neural network on more than 500 ads, using recursive feature elimination and stratified cross-validation. The neural network reached 65% accuracy.</p><div class="links"><a href="https://github.com/suzanayounas/ads-prediction">View the code</a></div></div></div>
+<div class="entry"><div class="when">Business analysis</div><div class="stack"><h3>Zara: a circular fashion model</h3><p>A 2025–2028 roadmap covering resale, garment recycling and AI demand forecasting, built on PESTLE, Five Forces, VRIO, Ansoff and TOWS.</p></div></div>
+<div class="entry"><div class="when">Digital transformation</div><div class="stack"><h3>Zara: sustaining advantage</h3><p>Assessed digital maturity across RFID, omnichannel and supply chain, then set out a short, mid and long-term technology roadmap.</p></div></div>
+<div class="entry"><div class="when">Strategy</div><div class="stack"><h3>Walmart: from scale to agility</h3><p>A three-phase transformation plan with a $99M budget and risk analysis, spanning membership, personalisation, logistics and traceability.</p></div></div></div></div></section>
+
+<section id="credentials"><div class="w"><h2>Credentials</h2>
+<div class="stack"><h3>Education</h3><div id="edu"><div class="entry"><div class="when">January 2025 – February 2026</div><div class="stack"><h3>MSc Computer Science &amp; Technology with Business Development</h3><p>Ulster University, Birmingham, UK</p></div></div><div class="entry"><div class="when">October 2018 – June 2023</div><div class="stack"><h3>BSc Software Engineering</h3><p>Riphah International University, Islamabad, Pakistan</p></div></div></div></div>
+<div class="stack"><h3>Experience</h3><div class="seg" id="exp" role="group" aria-label="Filter experience"><button id="xall" data-k="all" aria-pressed="true">All</button><button id="xtech" data-k="tech" aria-pressed="false">Technology</button><button id="xcare" data-k="care" aria-pressed="false">Care</button></div><div id="jobs"><div class="entry" data-k="care"><div class="when">Current</div><div class="stack"><h3>Care role</h3><p>UK. Continuing hands-on work in care.</p></div></div><div class="entry" data-k="care"><div class="when">March 2025 – July 2026</div><div class="stack"><h3>Care Worker, Cook and Domestic Helper</h3><p>Woodside Residential Home, UK. Personal care and daily living support, meal preparation to dietary needs, infection control, companionship, and reporting changes in residents' condition.</p></div></div><div class="entry" data-k="tech"><div class="when">April – December 2024</div><div class="stack"><h3>Software Engineer</h3><p>Pak Mission Society, Islamabad. Gathered and documented ERP module requirements with stakeholders, developed and reviewed system flow diagrams, and worked on ERP configuration, database schemas, workflow customisation and testing.</p></div></div><div class="entry" data-k="tech"><div class="when">November 2021 – July 2024</div><div class="stack"><h3>User Experience Designer</h3><p>Freelance, part-time and remote. Interface and visual design in Figma, including a Digital Tracking App.</p></div></div></div></div>
+<div class="two"><div class="stack"><h3>Technical skills</h3><ul class="list" id="skills"><li>Python, Java, C++, SQL, PHP, JavaScript, HTML and CSS</li><li>Machine learning, NLP, sentiment analysis and big data</li><li>Web, front-end and user experience design in Figma</li><li>Oracle Database, ERP systems and Microsoft Azure</li><li>Requirements gathering, system design and UML</li><li>Software testing, documentation and Git</li><li>Data management and MS Office</li></ul></div>
+<div class="stack"><h3>Certificates</h3><ul class="list" id="certs"><li>Search Engine Optimization (SEO) with Squarespace<br><span class="meta">Coursera, September 2023</span></li><li>Create a No-Code Responsive Website with Webflow<br><span class="meta">Coursera, September 2023</span></li><li>Introduction to Generative AI<br><span class="meta">Google, September 2023</span></li><li>Create Your First Automation Script Using Selenium and Java<br><span class="meta">Coursera, May 2023</span></li></ul><div class="links"><a href="https://uk.linkedin.com/in/suzanayounas05">Verify on LinkedIn</a></div><h3>Care training</h3><p class="meta" id="carefrom">Social Care TV online training</p><ul class="cols" id="caretrain"><li>Safeguarding Adults</li><li>Infection Prevention and Control</li><li>Moving and Handling</li><li>Health &amp; Safety</li><li>Fire Safety</li><li>Food Hygiene</li><li>Equality, Diversity and Inclusion</li><li>GDPR and Confidentiality</li><li>Person-Centred Care</li><li>Pressure Care Awareness</li></ul><h3>Care skills</h3><p id="careskills">Personal care, emotional support, meal preparation, infection control, confidentiality, communication, teamwork and time management.</p></div></div>
+</div></section><section class="tint" id="cv"><div class="w"><div class="stack"><h2>Download the CV</h2><p class="lead">Each CV is made on the spot from the information on this page, so it always carries the latest updates.</p></div>
+<div class="cv"><div class="seg" id="focus" role="group" aria-label="CV focus">
+<button id="ffull" data-f="full" aria-pressed="true" data-summary="Software engineer with an MSc in Computer Science &amp; Technology with Business Development, and experience across ERP requirements, user experience design, machine learning and residential care. Co-author of a medRxiv preprint on digital wellbeing.">Full</button><button id="ftech" data-f="tech" aria-pressed="false" data-summary="Software engineer with an MSc in Computer Science &amp; Technology with Business Development. Experience in ERP requirements, system design, testing, user experience design, NLP and sentiment analysis. Co-author of a medRxiv preprint on digital wellbeing.">Technology</button><button id="fcare" data-f="care" aria-pressed="false" data-summary="Compassionate and reliable care worker with hands-on experience in residential care. Skilled in personal care, domestic support and meal preparation, while maintaining dignity, safety and confidentiality.">Care</button></div>
+<label class="field" for="cvphone"><span>Phone number (optional; used only in this file, never saved)</span><input id="cvphone" type="tel" autocomplete="off" maxlength="30"></label>
+<div class="btns"><button class="btn main" id="cvpdf" type="button">Download PDF</button><button class="btn" id="cvdocx" type="button">Download Word</button></div>
+<p class="meta" id="cvmsg" role="status"></p></div></div></section></main>
+<footer id="contact"><div class="w"><h2>Get in touch</h2><div class="mail" id="mail">suzanayounas05@gmail.com</div><div class="btns"><button class="btn main" id="copy">Copy email</button><a class="btn" href="https://uk.linkedin.com/in/suzanayounas05">LinkedIn</a><a class="btn" href="https://github.com/suzanayounas">GitHub</a></div></div></footer>
+<dialog id="zoom" aria-label="Screenshot"><img id="zimg" src="images/v2-trending.jpg" alt=""><div class="bar2"><span id="zcap"></span><span class="btns"><button id="zprev" type="button">Previous</button><button id="znext" type="button">Next</button><button id="zclose" type="button">Close</button></span></div></dialog>
+<script>
+const $=q=>document.querySelector(q),$$=q=>[...document.querySelectorAll(q)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function group(id,fn){const bs=$$(id+' button');bs.forEach(b=>b.onclick=()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));fn(b)})}
+/* menu, reading progress, current section */
+const menu=$('#menu'),burger=$('#burger');
+function setMenu(o){menu.classList.toggle('open',o);burger.setAttribute('aria-expanded',o);burger.textContent=o?'Close':'Menu'}
+burger.onclick=()=>setMenu(!menu.classList.contains('open'));
+menu.onclick=e=>{if(e.target.closest('a'))setMenu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.classList.contains('open')){setMenu(false);burger.focus()}});
+const links=$$('#menu a'),secs=links.map(a=>$(a.getAttribute('href')));
+let tick=false;
+function onScroll(){tick=false;const d=document.documentElement,m=d.scrollHeight-innerHeight;$('#prog').style.transform='scaleX('+(m>0?Math.min(1,scrollY/m):0)+')';
+let c=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.4)c=i});if(m>0&&scrollY>=m-4)c=secs.length-1;
+links.forEach((a,i)=>i===c?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+['scroll','resize'].forEach(t=>addEventListener(t,()=>{if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true}));onScroll();
+/* study: prevalence */
+const D={5:[[34,545],[45,216],[25,467]],10:[[68,516],[89,204],[50,442]],20:[[135,459],[179,182],[101,393]],30:[[203,402],[268,159],[151,344]]};
+const rows=$$('.scr'),names=rows.map(r=>r.querySelector('b').textContent);
+group('#prev',b=>D[b.dataset.p].forEach(([t,f],i)=>{rows[i].querySelector('span').innerHTML='<b>'+names[i]+'</b>: '+t+' correct, '+f+' false alarms';rows[i].querySelector('.t').style.width=t/7+'%';rows[i].querySelector('.f').style.width=f/7+'%'}));
+const rise=(el,d=0)=>el.animate([{opacity:.5,transform:"translateY(22px)"},{opacity:1,transform:'none'}],{duration:650,delay:d,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+group('#ver',b=>$$('.ver').forEach(v=>{v.hidden=v.id!==b.dataset.v;if(!v.hidden&&!calm)rise(v)}));
+group('#exp',b=>$$('#jobs .entry').forEach(e=>{const on=b.dataset.k==='all'||e.dataset.k===b.dataset.k;e.hidden=!on;if(on&&!calm)rise(e)}));
+/* screenshots */
+const zoom=$('#zoom');let set=[],at=0;
+function show(i){at=(i+set.length)%set.length;const im=set[at].querySelector('img');$('#zimg').src=im.src;$('#zimg').alt=im.alt;$('#zcap').textContent=set[at].parentElement.querySelector('figcaption').textContent}
+$$('.shot').forEach(b=>b.onclick=()=>{set=[...b.closest('.shots').querySelectorAll('.shot')];show(set.indexOf(b));zoom.showModal()});
+$('#zprev').onclick=()=>show(at-1);$('#znext').onclick=()=>show(at+1);$('#zclose').onclick=()=>zoom.close();
+zoom.onclick=e=>{if(e.target===zoom)zoom.close()};
+zoom.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')show(at-1);if(e.key==='ArrowRight')show(at+1)});
+$('#copy').onclick=async e=>{const b=e.currentTarget,m=$('#mail');try{await navigator.clipboard.writeText(m.textContent);b.textContent='Email copied'}catch(_){getSelection().selectAllChildren(m);b.textContent='Email selected'}};
+/* CV generator: reads the page, so edits above flow into every file */
+const tx=e=>e?e.textContent.replace(/\s+/g,' ').trim():'',txs=q=>$$(q).map(li=>{const c=li.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith(' | '));return tx(c)});
+let focus=$('#ffull');group('#focus',b=>{focus=b});
+const entry=e=>({head:tx(e.querySelector('h3')),date:tx(e.querySelector('.when')),text:[...e.querySelectorAll('p')].map(tx)});
+function cvData(){
+const f=focus.dataset.f,S=[],add=(title,items)=>items.length&&S.push({title,items}),L=q=>({bullets:txs(q)});
+const jobs=$$('#jobs .entry').filter(e=>f==='full'||e.dataset.k===f).map(entry);
+add('Profile',[{text:[focus.dataset.summary]}]);
+add('Education',$$('#edu .entry').map(entry));
+add('Experience',jobs);
+if(f!=='care'){
+const R=$('#research'),G=$('#soleglance');
+add('Research',[{head:tx(R.querySelector('em')),text:[tx(R.querySelector('.meta')),tx(R.querySelector('em').parentElement.nextElementSibling),tx([...R.querySelectorAll('h3')].find(h=>tx(h)==='Contribution').nextElementSibling)],url:R.querySelector('.links a').href}]);
+const part=[...G.querySelectorAll('h3')].find(h=>tx(h)==="Suzana's part").parentElement;
+add('Projects',[{head:'SoleGlance',text:[tx(G.querySelector('.meta')),tx(G.querySelector('.lead'))],bullets:[...part.querySelectorAll('li')].map(tx).concat(tx(part.querySelector('p'))),url:part.querySelector('.links a').href},
+{head:'SoleGlance rebuild, 2026',text:[tx(G.querySelector('#v2 .stack p'))],url:G.querySelector('#v2 .links a').href}]);
+add('Coursework',$$('#work .entry').map(e=>{const a=e.querySelector('a');return Object.assign(entry(e),a?{url:a.href}:{})}));
+add('Technical skills',[L('#skills li')]);add('Certificates',[L('#certs li')])}
+if(f!=='tech'){add('Care skills',[{text:[tx($('#careskills'))]}]);add('Care training',[{text:[tx($('#carefrom'))+': '+txs('#caretrain li').join(', ')+'.']}])}
+const contact=[tx($('#mail')),$('#cvphone').value.trim(),'Birmingham, UK'].filter(Boolean);
+return{name:tx($('h1')),contact,links:[...$('#contact').querySelectorAll('a')].map(a=>a.href),sections:S,file:'Suzana-Younas-CV'+(f==='full'?'':f==='tech'?'-Technology':'-Care')}}
+const libs={};
+function lib(url,hash){return libs[url]||(libs[url]=new Promise((ok,no)=>{const e=document.createElement('script');e.src=url;e.integrity=hash;e.crossOrigin='anonymous';e.onload=ok;e.onerror=()=>{delete libs[url];e.remove();no({code:'network'})};document.head.append(e)}))}
+async function makePdf(d){
+await lib('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js','sha384-JcnsjUPPylna1s1fvi1u12X5qjY5OL56iySh75FdtrwhO/SWXgMjoVqcKyIIWOLk');
+const o=new jspdf.jsPDF({unit:'mm',format:'a4'}),X=19,W=172,B=279;let y=22;
+o.setProperties({title:d.name+' CV',author:d.name});
+const need=h=>{if(y+h>B){o.addPage();y=20}};
+const put=(t,size,style,color,x=X,w=W,gap=1.5)=>{o.setFont('helvetica',style).setFontSize(size).setTextColor(color);const h=size*.3528*1.2;for(const line of o.splitTextToSize(t,w-2)){need(h);o.setFont('helvetica',style).setFontSize(size).setTextColor(color);o.text(line,x,y);y+=h}y+=gap};
+put(d.name,26,'bold','#2a1f14',X,W,0);y-=4;put(d.contact.join('  |  '),10,'normal','#65543f',X,W,0);put(d.links.join('  |  '),9,'normal','#795407',X,W,2);
+for(const s of d.sections){need(22);y+=2;put(s.title,13,'bold','#931f38',X,W,0);o.setDrawColor('#d4a136').setLineWidth(.5).line(X,y-3.4,X+W,y-3.4);y+=2.2;
+for(const i of s.items){need(13);
+if(i.head){if(i.date){o.setFont('helvetica','normal').setFontSize(9.5).setTextColor('#65543f').text(i.date,X+W,y,{align:'right'})}put(i.head,10.8,'bold','#2a1f14',X,i.date?W-58:W,.3)}
+(i.text||[]).forEach(t=>put(t,10,'normal','#2a1f14',X,W,.6));
+(i.bullets||[]).forEach(t=>{o.setFont('helvetica','normal').setFontSize(10);need(4.3*o.splitTextToSize(t,W-7).length);o.setTextColor('#2a1f14').text('\u2022',X+1,y);put(t,10,'normal','#2a1f14',X+5,W-5,.3)});
+if(i.url)put(i.url,8.8,'normal','#795407',X,W,0);y+=1.8}}
+const n=o.getNumberOfPages();for(let k=1;k<=n;k++){o.setPage(k).setFont('helvetica','normal').setFontSize(8).setTextColor('#65543f').text(d.name+'  |  Page '+k+' of '+n,105,289,{align:'center'})}
+return o.output('blob')}
+async function makeDocx(d){
+await lib('https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js','sha384-4xaIisuLEy2lo2HkB2C4rEf7v8jbTb2kuogX6TkuEt9feTWKBSFSOzsqNNbV+sKh');
+const D=docx,P=(children,o={})=>new D.Paragraph(Object.assign({children},o)),T=(text,o={})=>new D.TextRun(Object.assign({text},o)),
+link=u=>new D.ExternalHyperlink({link:u,children:[T(u,{color:'795407',size:18,underline:{}})]}),c=[];
+c.push(P([T(d.name)],{heading:D.HeadingLevel.TITLE}),P([T(d.contact.join('  |  '),{color:'65543F'})],{spacing:{after:40}}),P(d.links.flatMap((u,i)=>i?[T('  |  '),link(u)]:[link(u)]),{spacing:{after:120}}));
+for(const s of d.sections){c.push(P([T(s.title)],{heading:D.HeadingLevel.HEADING_1}));
+for(const i of s.items){if(i.head)c.push(P([T(i.head),...(i.date?[T('\t'+i.date,{bold:false,size:19,color:'65543F'})]:[])],{heading:D.HeadingLevel.HEADING_2,tabStops:[{type:D.TabStopType.RIGHT,position:9750}]}));
+(i.text||[]).forEach(t=>c.push(P([T(t)],{spacing:{after:60}})));
+(i.bullets||[]).forEach(t=>c.push(P([T(t)],{bullet:{level:0},spacing:{after:30}})));
+if(i.url)c.push(P([link(i.url)],{spacing:{after:80}}))}}
+const H=(size,color,before,after)=>({run:{font:'Calibri',size,bold:true,color},paragraph:{spacing:{before,after},keepNext:true}});
+return D.Packer.toBlob(new D.Document({creator:d.name,title:d.name+' CV',styles:{default:{document:{run:{font:'Calibri',size:21,color:'2A1F14'}},title:H(54,'2A1F14',0,40),heading1:Object.assign(H(27,'931F38',240,90),{paragraph:{spacing:{before:240,after:90},keepNext:true,border:{bottom:{style:'single',size:8,color:'D4A136',space:2}}}}),heading2:H(22,'2A1F14',100,20)}},sections:[{properties:{page:{size:{width:11906,height:16838},margin:{top:1080,bottom:1080,left:1078,right:1078}}},footers:{default:new D.Footer({children:[P([T(d.name+'  |  Page ',{size:16}),new D.TextRun({children:[D.PageNumber.CURRENT],size:16})],{alignment:D.AlignmentType.CENTER})]})},children:c}]}))}
+async function saveFile(name,blob){
+if(window.claude&&claude.use){const dl=await claude.use('downloads');if(!dl)throw{code:'unavailable'};return dl.save({filename:name,data:blob})}
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),20000)}
+const WHY={declined:'Download cancelled.',network:'The CV tool could not load. Check your internet connection and try again.',rate_limited:'Please wait a moment, then try again.',host_unavailable:'This app cannot save files. Open the page in a browser on a computer.'};
+async function cvRun(b,ext,make){const m=$('#cvmsg'),bs=[$('#cvpdf'),$('#cvdocx')];bs.forEach(x=>x.disabled=true);m.textContent='Preparing the CV\u2026';
+try{const d=cvData();await saveFile(d.file+ext,await make(d));m.textContent='CV ready: '+d.file+ext}
+catch(e){m.textContent=WHY[e&&e.code]||'Downloading is not available in this view. Sign in, or open the page in a browser.'}
+bs.forEach(x=>x.disabled=false)}
+$('#cvpdf').onclick=e=>cvRun(e.currentTarget,'.pdf',makePdf);$('#cvdocx').onclick=e=>cvRun(e.currentTarget,'.docx',makeDocx);
+/* motion: everything rests in its final state; animations play once on entry */
+if(!calm){
+$$('h1 span').forEach((e,i)=>e.animate([{transform:'translateX(-40px)',opacity:.2},{transform:'none',opacity:1}],{duration:800,delay:i*120,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'}));
+$('.photo').animate([{transform:'translateY(36px)'},{transform:'none'}],{duration:900,easing:'cubic-bezier(.2,.7,.2,1)'});
+const R=['Software engineer','Machine learning researcher','User experience designer'];let n=0;
+const roleTimer=setInterval(()=>{if(document.hidden)return;n++;const r=$('#role');r.textContent=R[n%R.length];r.animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:450});if(n>=R.length)clearInterval(roleTimer)},2600);
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return;io.unobserve(x.target);const t=x.target;
+if(t.matches('.trk')){t.querySelector('u').animate([{left:'16.67%'},{}],{duration:1100,easing:'cubic-bezier(.2,.7,.2,1)'});t.querySelector('i').animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:1100})}
+else if(t.matches('.bar'))t.animate([{transform:'scaleX(0)',transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:900,easing:'cubic-bezier(.2,.7,.2,1)'});
+else rise(t)}),{rootMargin:'0px 0px -4% 0px'});
+$$('main h2,.two>.stack,.shots figure,.entry,.about img,.trk,.bar').forEach(e=>io.observe(e));
+}
+</script>
+</body>
+</html>
