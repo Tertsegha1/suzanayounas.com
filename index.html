@@ -60,8 +60,8 @@ section>.w{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(1.6rem,3vw
 .meta{color:var(--soft);font-size:.92em}
 .lead{font-size:1.15em;line-height:1.5}
 .links{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;font-weight:600}.links a{padding-block:.3rem}
-section>.w.about{grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(1.6rem,4vw,3.5rem);align-items:center}
-.about img{width:100%;max-width:380px;display:block;border-bottom:12px solid var(--gold)}
+section>.w.about{grid-template-columns:minmax(0,1fr)}
+.about .stack{max-width:46rem}
 figure{margin:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.8rem;min-width:0;align-content:start}
 figcaption{color:var(--soft);font-size:.9em;max-width:65ch}
 .row{display:grid;grid-template-columns:minmax(9rem,12rem) minmax(0,1fr) 3.6rem;gap:1rem;align-items:center;padding-block:.75rem;border-top:1px solid var(--line)}
@@ -132,7 +132,7 @@ footer .w{display:grid;gap:1.4rem}
 <div class="photo"><img src="images/graduation.jpg" alt="Suzana Younas smiling in graduation cap, gown and hood, holding a degree folder"></div>
 </div></header>
 <main>
-<section><div class="w about"><img src="images/portrait.jpg" alt="Suzana Younas in a grey coat and red jumper, outdoors in a park">
+<section><div class="w about">
 <div class="stack"><h2>Technology with people in view</h2><p class="lead">Suzana trained as a software engineer at Riphah International University in Islamabad, then completed an MSc in Computer Science &amp; Technology with Business Development at Ulster University, Birmingham.</p><p>The main projects here share one thread: what people say and do online, and how carefully software should interpret it. SoleGlance put sentiment analysis inside a social platform. The MSc work, now a preprint, asks whether such signals can be trusted for public mental health.</p><p>Her background spans ERP requirements and database work at Pak Mission Society, freelance user experience design, and hands-on care work, which she continues today. She is based in Birmingham and open to collaboration on technology-driven business solutions.</p></div></div></section>
 
 <section class="tint" id="research"><div class="w">
@@ -290,7 +290,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(!x.isIntersecting)return
 if(t.matches('.trk')){t.querySelector('u').animate([{left:'16.67%'},{}],{duration:1100,easing:'cubic-bezier(.2,.7,.2,1)'});t.querySelector('i').animate([{transform:'scaleX(0)'},{transform:'none'}],{duration:1100})}
 else if(t.matches('.bar'))t.animate([{transform:'scaleX(0)',transformOrigin:'0 0'},{transform:'none',transformOrigin:'0 0'}],{duration:900,easing:'cubic-bezier(.2,.7,.2,1)'});
 else rise(t)}),{rootMargin:'0px 0px -4% 0px'});
-$$('main h2,.two>.stack,.shots figure,.entry,.about img,.trk,.bar').forEach(e=>io.observe(e));
+$$('main h2,.two>.stack,.shots figure,.entry,.trk,.bar').forEach(e=>io.observe(e));
 }
 </script>
 </body>
